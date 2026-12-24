@@ -119,13 +119,53 @@ T = (2 * np.eye(N) - np.eye(N, k=1) - np.eye(N, k=-1)) / dx**2
 For $N = 3$, using scalar multiplication and element-wise matrix subtraction:
 
 1. **`2 * np.eye(3)`** (main diagonal, `k=0`):
-   $$\begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}$$
+
+   $$
+   \begin{bmatrix}
+   2 & 0 & 0 \\
+   0 & 2 & 0 \\
+   0 & 0 & 2
+   \end{bmatrix}
+   $$
 
 2. **`np.eye(3, k=1)`** (superdiagonal, 1 step above main diagonal) and **`np.eye(3, k=-1)`** (subdiagonal, 1 step below):
-   $$\begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix} - \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix} - \begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix} = \begin{bmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{bmatrix}$$
+
+   $$
+   \begin{bmatrix}
+   2 & 0 & 0 \\
+   0 & 2 & 0 \\
+   0 & 0 & 2
+   \end{bmatrix}
+   -
+   \begin{bmatrix}
+   0 & 1 & 0 \\
+   0 & 0 & 1 \\
+   0 & 0 & 0
+   \end{bmatrix}
+   -
+   \begin{bmatrix}
+   0 & 0 & 0 \\
+   1 & 0 & 0 \\
+   0 & 1 & 0
+   \end{bmatrix}
+   =
+   \begin{bmatrix}
+   2 & -1 & 0 \\
+   -1 & 2 & -1 \\
+   0 & -1 & 2
+   \end{bmatrix}
+   $$
 
 3. **Dividing by `dx**2`** ($0.0625$, equivalent to multiplying every entry by $16$):
-   $$T = \begin{bmatrix} 32 & -16 & 0 \\ -16 & 32 & -16 \\ 0 & -16 & 32 \end{bmatrix}$$
+
+   $$
+   T =
+   \begin{bmatrix}
+   32 & -16 & 0 \\
+   -16 & 32 & -16 \\
+   0 & -16 & 32
+   \end{bmatrix}
+   $$
 
 ---
 
